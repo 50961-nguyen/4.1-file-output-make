@@ -1,0 +1,81 @@
+name: Autograding Tests
+
+on:
+  push:
+  workflow_dispatch:
+  repository_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      actions: read
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Test full decryption (25 marks)
+        id: test-full-decryption
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test full decryption
+          setup-command: ""
+          command: python -m pytest test_file_io_make2.py::test_full_decryption -q
+          timeout: 5
+          max-score: 25
+
+      - name: Test preserves non-alphabetic characters (25 marks)
+        id: test-preserves-non-alpha
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test preserves non-alphabetic characters
+          setup-command: ""
+          command: python -m pytest test_file_io_make2.py::test_preserves_non_alpha -q
+          timeout: 5
+          max-score: 25
+
+      - name: Test preserves case (25 marks)
+        id: test-preserves-case
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test preserves case
+          setup-command: ""
+          command: python -m pytest test_file_io_make2.py::test_preserves_case -q
+          timeout: 5
+          max-score: 25
+
+      - name: Test wrap around (25 marks)
+        id: test-wrap-around
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Test wrap around
+          setup-command: ""
+          command: python -m pytest test_file_io_make2.py::test_wrap_around -q
+          timeout: 5
+          max-score: 25
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          TEST-FULL-DECRYPTION_RESULTS: "${{ steps.test-full-decryption.outputs.result }}"
+          TEST-PRESERVES-NON-ALPHA_RESULTS: "${{ steps.test-preserves-non-alpha.outputs.result }}"
+          TEST-PRESERVES-CASE_RESULTS: "${{ steps.test-preserves-case.outputs.result }}"
+          TEST-WRAP-AROUND_RESULTS: "${{ steps.test-wrap-around.outputs.result }}"
+        with:
+          runners: test-full-decryption,test-preserves-non-alpha,test-preserves-case,test-wrap-around

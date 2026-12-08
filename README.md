@@ -90,4 +90,39 @@ In the roaring wind
 trees dance to an unheard song
 and sway to the tune.
 ```
-Fun Fact, you are going to decipher a Haiku! 
+Fun Fact, you are going to decipher a Haiku!
+
+NOTE: if you want to do the extension task, submit the main task first for marks! 
+---
+
+## Extension (Not for Marks)
+
+Right now the shift is always `3`. Make the program flexible by asking the user for the shift value.
+
+### Requirements
+1. **Ask** the user to enter a shift value (a whole number).
+2. **Read** the encrypted message from `encrypted_message.txt`.
+3. **Decrypt** it using a Caesar cipher with the shift the user entered.
+4. **Write** the decrypted message to `decrypted_message.txt`.
+
+### Hints
+- `int(input("Enter the shift value: "))` asks the user for a number and converts it to an `int`.
+- Your decryption formula from the main task works for any shift. Replace the `3` with your shift variable.
+- The `% 26` still wraps letters around the alphabet. A shift of `29` gives the same result as a shift of `3`.
+- **Challenge:** use `try` / `except ValueError` to handle input that is not a number.
+
+### Example
+Replace the contents of `encrypted_message.txt` with this message. It was encrypted with a shift of `5`:
+```plaintext
+Mjqqt, Btwqi! Cde
+```
+
+Run the program and enter `5`:
+```plaintext
+Enter the shift value: 5
+```
+
+The contents of `decrypted_message.txt` should now be:
+```plaintext
+Hello, World! Xyz
+```
